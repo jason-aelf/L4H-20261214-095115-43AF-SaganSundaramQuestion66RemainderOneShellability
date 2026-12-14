@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e70b4747fa97c348069a158a3e00b03322e3b58bb5a3e9f4dee7cb30674ed2f6",
-      "source": {
-        "revision": "a485b0f515533ba75bcd9302108596ef898f5469",
-        "path": "README.md",
-        "sha256": "039f5081e776e4464db6ec980be14695fa588579a1dccf1d8cffe52484dae891",
-        "authors": [
-          "Bruce E. Sagan",
-          "Sheila Sundaram"
-        ],
-        "locator": "Question 6.6 on printed page 40 of arXiv:2506.23355v3. Page 32 defines the remainder-one poset. Theorem 6.1 on page 33 gives the bounds and rank when the number of labels is one more than a positive multiple of the modulus.",
-        "prior_credit": "Sagan and Sundaram pose the shellability question and exhibit a failure of the first recursive atom ordering axiom when the same lexicographic rule is used in the illustrated upper interval."
-      },
       "reading": {
         "en": {
           "statement": "For integers $d\\ge 1$ and $m\\ge 0$, put $n=dm+1$. Let $\\breve{\\Omega}^{(d)}_n$ consist of a freshly adjoined bottom $\\hat 0$ and the ordered set partitions $(B_1,\\ldots,B_k)$ of $[n]$ such that $|B_i|\\equiv 1\\pmod d$ for every $i$. Is $\\breve{\\Omega}^{(d)}_{dm+1}$ shellable for every such $d$ and $m$?",
@@ -36,7 +23,44 @@
           "title": "Sagan 与 Sundaram 关于块大小模 d 同余于 1 的有序分拆可壳性的问题 6.6",
           "value": "本题询问具有底元与顶元的余数为一的有序分拆偏序，其序复形是否对所有模数均可壳。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "模一时两侧余数为零，块大小限制恒成立。m=0 时 n=1，只有底元和一块顶元。第 9 页的空链约定对应一个空极大面及单元素壳序。",
+        "correspondence": {
+          "conclusion": "去掉上下界后，以链为面，并为全部极大面给出一张无重复的壳序表。每个后继面的余维一交面覆盖它与此前诸面形成的交复形。",
+          "correspondence": "前缀的严格增长保证匹配切口保持次序，连续切口之差恢复每块。极大面差去单点且该点不在指定先前面中，恰好表达交面包含于先前交复形的一张余维一面。",
+          "definitions": "用 Fin n 值加一对应 [n]，用非空 Finset 的 List 表示有序块，唯一索引见证逐点不交覆盖。按包含关系倒置比较真前缀，表示从细到粗的连续合并。Option 新增底元，一块分拆为顶元。",
+          "hypotheses": "英中都取 d≥1、m≥0 并设 n=dm+1。这个写法逐一参数化符合 n≡1（模 d）的正标签数，块条件对整个列表成立。Lean 使用自然数 d、m 和 d>0。",
+          "reviewer": "site-review-LxEDptZtM3Di8i6wTi2Ee4Mm7saBYiazvH6wpds8h_w",
+          "scope": "按论文第 2 节的有界偏序序复形约定解读第 6.6 问。第 6.7 问属于余数大于一的族，第 2.5 问属于整除块大小的 Möbius 公式。论文第 40 页的例子只验证一种递归选序的失败。",
+          "source_statement": "arXiv:2506.23355v3 第 6 节印刷第 40 页问题 6.6，问余数为一的有序分拆偏序是否可壳。第 32 页给出每块同余为一的定义，第 33 页定理 6.1(a)–(d) 给出有界族的结构，第 38 页定理 6.5 明载正的 d、n 及 n≡1（模 d）。"
+        },
+        "dependencies": "第 1 节给出细化顺序，第 2 节给出有界序复形约定和 Björner–Wachs 定理的引文，第 6 节给出余数条件、顶元与秩。冻结命题只导入 Mathlib 并以本文件定义陈述。前次纸笔解答可用连续删分界段直接证明所需局部共同覆盖；所给上游声明的结论是另一问题的 Möbius 等式。",
+        "domains": "正整数模数与非负整数指标分别对应 Lean 的正自然数 d 和自然数 m。Fin n 经加一重标号为 [n]，块内无序、块间有序。",
+        "evidence": {
+          "audit_sha256": "e816f4312a373347ef5a6401d716e876a923c2b7f043b1d972c3e5676a2607f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d7f3cd375806a554c74a9741486711b7e9daaae128cca456cf35dc9295c0b15"
+        },
+        "nonvacuity": "所有单点排列都是合格分拆。d=2、m=2 有形如 (1,2,3,4,5) 到 (123,4,5) 的真部分边，并有多张极大面，因而壳序的逐对比较有实际约束。",
+        "preparer": "site-publication-a485b0f515533ba75bcd9302108596ef898f5469",
+        "reviewer": "site-review-LxEDptZtM3Di8i6wTi2Ee4Mm7saBYiazvH6wpds8h_w",
+        "source_sha256": "039f5081e776e4464db6ec980be14695fa588579a1dccf1d8cffe52484dae891",
+        "target_digest": "e70b4747fa97c348069a158a3e00b03322e3b58bb5a3e9f4dee7cb30674ed2f6"
+      },
+      "source": {
+        "authors": [
+          "Bruce E. Sagan",
+          "Sheila Sundaram"
+        ],
+        "locator": "Question 6.6 on printed page 40 of arXiv:2506.23355v3. Page 32 defines the remainder-one poset. Theorem 6.1 on page 33 gives the bounds and rank when the number of labels is one more than a positive multiple of the modulus.",
+        "path": "README.md",
+        "prior_credit": "Sagan and Sundaram pose the shellability question and exhibit a failure of the first recursive atom ordering axiom when the same lexicographic rule is used in the illustrated upper interval.",
+        "revision": "a485b0f515533ba75bcd9302108596ef898f5469",
+        "sha256": "039f5081e776e4464db6ec980be14695fa588579a1dccf1d8cffe52484dae891"
+      },
+      "state": "ready",
+      "target_digest": "e70b4747fa97c348069a158a3e00b03322e3b58bb5a3e9f4dee7cb30674ed2f6"
     }
   }
 }
