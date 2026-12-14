@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-095115-43AF-SaganSundaramQuestion66RemainderOneShellability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e70b4747fa97c348069a158a3e00b03322e3b58bb5a3e9f4dee7cb30674ed2f6",
+      "source": {
+        "revision": "a485b0f515533ba75bcd9302108596ef898f5469",
+        "path": "README.md",
+        "sha256": "039f5081e776e4464db6ec980be14695fa588579a1dccf1d8cffe52484dae891",
+        "authors": [
+          "Bruce E. Sagan",
+          "Sheila Sundaram"
+        ],
+        "locator": "Question 6.6 on printed page 40 of arXiv:2506.23355v3. Page 32 defines the remainder-one poset. Theorem 6.1 on page 33 gives the bounds and rank when the number of labels is one more than a positive multiple of the modulus.",
+        "prior_credit": "Sagan and Sundaram pose the shellability question and exhibit a failure of the first recursive atom ordering axiom when the same lexicographic rule is used in the illustrated upper interval."
+      },
+      "reading": {
+        "en": {
+          "statement": "For integers $d\\ge 1$ and $m\\ge 0$, put $n=dm+1$. Let $\\breve{\\Omega}^{(d)}_n$ consist of a freshly adjoined bottom $\\hat 0$ and the ordered set partitions $(B_1,\\ldots,B_k)$ of $[n]$ such that $|B_i|\\equiv 1\\pmod d$ for every $i$. Is $\\breve{\\Omega}^{(d)}_{dm+1}$ shellable for every such $d$ and $m$?",
+          "title": "Sagan and Sundaram’s Question 6.6 on Shellability of Ordered Partitions with Block Sizes Congruent to One",
+          "value": "The question asks for shellability of the order complex for every modulus in the remainder-one family with a bottom and a top."
+        },
+        "zh": {
+          "statement": "设整数 $d\\ge 1$、$m\\ge 0$，令 $n=dm+1$。设 $\\breve{\\Omega}^{(d)}_n$ 由另加的底元 $\\hat 0$ 以及 $[n]$ 的所有满足 $|B_i|\\equiv 1\\pmod d$ 的有序集合分拆 $(B_1,\\ldots,B_k)$ 组成。对每一组这样的 $d,m$，$\\breve{\\Omega}^{(d)}_{dm+1}$ 是否可壳？",
+          "title": "Sagan 与 Sundaram 关于块大小模 d 同余于 1 的有序分拆可壳性的问题 6.6",
+          "value": "本题询问具有底元与顶元的余数为一的有序分拆偏序，其序复形是否对所有模数均可壳。"
+        }
+      }
+    }
+  }
 }
